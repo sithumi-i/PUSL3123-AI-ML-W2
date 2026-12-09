@@ -1,0 +1,37 @@
+{
+  "best_epoch": 4,
+  "epochs_run": 10,
+  "training_minutes": 8.03,
+  "trainable_parameters": 1274375,
+  "train_acc_at_best_epoch": 0.6219162363740677,
+  "val": {
+    "accuracy": 0.5516600882284652,
+    "macro_precision": 0.5301935239925278,
+    "macro_recall": 0.48194422750654553,
+    "macro_f1": 0.4835010807263095,
+    "weighted_precision": 0.562242121241181,
+    "weighted_recall": 0.5516600882284652,
+    "weighted_f1": 0.5375478205192615,
+    "loss": 1.1976213804496976
+  },
+  "test": {
+    "accuracy": 0.5599052660908331,
+    "macro_precision": 0.5605008518349617,
+    "macro_recall": 0.5109711479968858,
+    "macro_f1": 0.5134837366150277,
+    "weighted_precision": 0.5662750971796302,
+    "weighted_recall": 0.5599052660908331,
+    "weighted_f1": 0.5431874630150186,
+    "loss": 1.1706397794322005
+  },
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "batch_size": 64,
+    "max_epochs": 40,
+    "patience": 6,
+    "val_fraction": 0.15,
+    "seed": 42,
+    "loss": "CrossEntropyLoss"
+  }
+}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/
+
+# Only the baseline and the final selected model are versioned; experiment checkpoints are not.
+outputs/**/*.pt
+!outputs/task1_baseline/baseline_cnn.pt
+!outputs/final_model/*.pt
