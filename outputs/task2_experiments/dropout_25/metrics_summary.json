@@ -1,0 +1,31 @@
+{
+  "experiment": "dropout_25",
+  "best_epoch": 9,
+  "epochs_run": 15,
+  "trainable_parameters": 1274375,
+  "val": {
+    "accuracy": 0.5857905734850244,
+    "macro_precision": 0.603679183350887,
+    "macro_recall": 0.5356216221064088,
+    "macro_f1": 0.5542672133736338,
+    "weighted_precision": 0.5845322636190744,
+    "weighted_recall": 0.5857905734850244,
+    "weighted_f1": 0.5829306145194947,
+    "loss": 1.1515728211026472
+  },
+  "hyperparameters": {
+    "optimizer": "Adam",
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "batch_size": 64,
+    "max_epochs": 40,
+    "patience": 6,
+    "val_fraction": 0.15,
+    "seed": 42,
+    "dropout": 0.25,
+    "batch_norm": false,
+    "augmentation": false,
+    "class_weighted_loss": false,
+    "loss": "CrossEntropyLoss"
+  }
+}
