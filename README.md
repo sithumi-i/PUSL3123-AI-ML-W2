@@ -9,7 +9,9 @@ src/
   model.py        BaselineCNN architecture
   engine.py       Training loop, evaluation loop, early stopping
   evaluation.py   Metrics (accuracy/precision/recall/F1), confusion matrices, plots
-task1_baseline.py Task 1: data pipeline + baseline CNN training and evaluation
+task1_baseline.py      Task 1: data pipeline + baseline CNN training and evaluation
+task2_improvements.py  Task 2: controlled CNN improvement ablations and model selection
+task3_webcam.py        Task 3: real-time OpenCV webcam facial expression recognition
 ```
 
 ## Team conventions
@@ -79,3 +81,49 @@ Useful options: `--epochs`, `--batch-size`, `--lr`, `--patience`, `--val-fractio
 | `metrics_summary.json` | Headline metrics and hyperparameters |
 | `split_indices.npz` | Train/validation indices (reused for Task 2 comparisons) |
 | `baseline_cnn.pt` | Trained weights + class names + normalisation stats |
+
+## Task 3 - Real-time facial expression recognition (webcam)
+
+Runs live face detection (OpenCV Haar cascade) and real-time facial expression inference
+using the selected final model (`outputs/final_model/dropout_25.pt` by default). Each
+detected face is cropped from the un-equalised greyscale frame, resized to 48×48, scaled
+to `[0, 1]`, and standardised with the training-partition `mean` and `std` stored inside
+the checkpoint so inference preprocessing matches training exactly.
+
+### Running the webcam app
+
+```powershell
+python task3_webcam.py
+```
+
+Useful options:
+
+```powershell
+# Compare live against the Task 1 baseline CNN
+python task3_webcam.py --checkpoint outputs/task1_baseline/baseline_cnn.pt
+
+# Use a different camera index or disable temporal smoothing
+python task3_webcam.py --camera 1 --no-smooth
+
+# Record an annotated MP4 clip and log per-frame confidences to CSV
+python task3_webcam.py --record outputs/task3_webcam/recordings/demo.mp4 --log-csv outputs/task3_webcam/predictions.csv
+
+# Test offline on a static image or pre-recorded video (no webcam required)
+python task3_webcam.py --image path/to/photo.jpg --save-output outputs/task3_webcam/annotated.png
+python task3_webcam.py --video path/to/clip.mp4 --record outputs/task3_webcam/recordings/annotated.mp4 --no-display
+```
+
+### Interactive keyboard controls
+
+| Key | Action |
+| --- | --- |
+| `Q` or `Esc` | Quit cleanly |
+| `S` | Toggle per-face EMA temporal smoothing (`EMA` vs raw frame-by-frame probabilities) |
+| `P` | Show/hide the 7-class live probability bar panel |
+| `I` | Show/hide the 48×48 greyscale CNN input preview inset |
+| `M` | Toggle horizontal mirror flip |
+| `Space` | Save an annotated PNG snapshot to `outputs/task3_webcam/snapshots/` |
+| `R` | Start/stop recording an annotated MP4 clip to `outputs/task3_webcam/recordings/` |
+
+> **Interpretation note:** Predictions represent classifications of visible facial expressions
+> learned from FER2013 rather than definitive assessments of a person's internal emotional state.

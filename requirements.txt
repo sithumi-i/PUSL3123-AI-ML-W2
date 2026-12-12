@@ -7,3 +7,5 @@ pandas==3.1.2
 matplotlib==3.11.2
 seaborn==0.13.2
 pillow==13.0.0
+# OpenCV 4.x is required for Haar cascade face detection (removed in OpenCV 5.x).
+opencv-python==4.14.0.94

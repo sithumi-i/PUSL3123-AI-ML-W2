@@ -7,3 +7,7 @@ data/
 outputs/**/*.pt
 !outputs/task1_baseline/baseline_cnn.pt
 !outputs/final_model/*.pt
+
+# Avoid committing large local webcam recordings or snapshots.
+outputs/task3_webcam/recordings/
+outputs/task3_webcam/snapshots/
